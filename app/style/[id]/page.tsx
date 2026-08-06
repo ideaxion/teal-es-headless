@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { getStyleDetail, getStyleList } from "@/lib/microcms";
+import { getStyleDetail, getStyleList } from "@/lib/api";
 import { notFound } from "next/navigation";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://teal.yokohama";
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props) {
     const style = await getStyleDetail(id);
     const description = style.description ?? `横浜元町の美容院 teal. のスタイル作品: ${style.title}`;
     return {
-      title: `${style.title} | STYLE | teal.`,
+      title: `${style.title} | STYLE | TEAL Salon`,
       description,
       openGraph: {
         title: `${style.title} | teal.`,
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props) {
       },
     };
   } catch {
-    return { title: "STYLE | teal." };
+    return { title: "STYLE | TEAL Salon" };
   }
 }
 

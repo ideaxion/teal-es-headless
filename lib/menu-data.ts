@@ -13,54 +13,54 @@ export type MenuCategory = {
 export const menuCategories: MenuCategory[] = [
   {
     id: "cut",
-    title: "CUT",
+    title: "CORTE Y ESTILO",
     items: [
-      { name: "カット（デトックスケア付き、プラスメニューにより割引有）", price: "¥9,900" },
-      { name: "メンズカット", price: "¥8,250" },
-      { name: "大学生以下カット", price: "¥6,600" },
-      { name: "ロング料金", price: "+¥1,000" },
-      { name: "お子様カット", price: "¥4,400" },
+      { name: "Corte de Dama (Incluye tratamiento desintoxicante y lavado)", price: "$45" },
+      { name: "Corte de Caballero", price: "$35" },
+      { name: "Corte Estudiantil (Jóvenes y universitarios)", price: "$30" },
+      { name: "Suplemento por Cabello Largo", price: "+$10" },
+      { name: "Corte Infantil (Niños)", price: "$20" },
     ],
-    note: "シャンプーブロー込み",
+    note: "Incluye champú y secado profesional",
   },
   {
     id: "color",
-    title: "COLOR",
+    title: "COLORACIÓN Y MECHAS",
     items: [
-      { name: "ヘアカラーリタッチ", price: "¥7,700〜" },
-      { name: "ヘアカラーオール", price: "¥8,800〜" },
-      { name: "オールハイライト", price: "¥11,000〜" },
-      { name: "プラスハイライト（別途カラー料金）", price: "¥4,400〜" },
-      { name: "ヘナ", price: "¥7,700〜" },
-      { name: "ヘアマニキュア", price: "¥7,700〜" },
+      { name: "Retoque de Raíz", price: "$50〜" },
+      { name: "Coloración Completa", price: "$65〜" },
+      { name: "Balayage / HighLights Completo", price: "$90〜" },
+      { name: "Mechas Adicionales / Matizado", price: "$35〜" },
+      { name: "Coloración Orgánica (Henna)", price: "$55〜" },
+      { name: "Baño de Brillo (Gloss / Manicura Capilar)", price: "$50〜" },
     ],
   },
   {
     id: "perm",
-    title: "PERM",
+    title: "ALISADOS Y ONDULADOS",
     items: [
-      { name: "デザインパーマ", price: "¥8,800〜" },
-      { name: "ストレートパーマ（アイロンなし）", price: "¥11,000〜" },
-      { name: "髪質改善縮毛矯正", price: "¥22,000〜" },
+      { name: "Ondulado de Diseño / Permanente", price: "$65〜" },
+      { name: "Alisado Suave (Sin Plancha)", price: "$85〜" },
+      { name: "Alisado Progresivo / Keratina Definitiva", price: "$150〜" },
     ],
   },
   {
     id: "treatment",
-    title: "TREATMENT",
+    title: "TRATAMIENTOS INTENSIVOS",
     items: [
-      { name: "リペアトリートメント", price: "¥3,300〜" },
-      { name: "髪質改善水素ケアトリートメント", price: "¥5,000〜" },
-      { name: "5ステップシステムトリートメント", price: "¥7,700〜" },
+      { name: "Tratamiento Reparador de Puntas", price: "$25〜" },
+      { name: "Tratamiento de Reconstrucción de Hidrógeno", price: "$40〜" },
+      { name: "Tratamiento de Reconstrucción Profunda (5 Pasos)", price: "$60〜" },
     ],
   },
   {
     id: "other",
-    title: "OTHER",
+    title: "SERVICIOS ADICIONALES",
     items: [
-      { name: "セットアップ", price: "¥6,600〜" },
-      { name: "シャンプーブロー（他メニューなし）", price: "¥5,500" },
+      { name: "Peinado de Evento / Recogido Especial", price: "$50〜" },
+      { name: "Lavado y Secado Profesional (Solo secado)", price: "$40" },
     ],
   },
 ];
 
-export const menuNote = "※ カットなしの場合各メニューに +¥3,500";
+export const menuNote = "※ Si el servicio no incluye corte de cabello, se agregará un adicional de +$25";

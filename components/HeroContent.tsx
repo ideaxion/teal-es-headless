@@ -11,7 +11,7 @@ export default function HeroContent() {
   return (
     <>
       <div className="relative z-10 flex flex-col items-center gap-6 px-6 text-center text-white">
-        <h1 className="sr-only">teal.</h1>
+        <h1 className="sr-only">TEAL Salon</h1>
         <motion.div
           initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -19,7 +19,7 @@ export default function HeroContent() {
         >
           <Image
             src="/images/teal_w.svg"
-            alt="teal."
+            alt="TEAL Salon"
             width={240}
             height={240}
             className="lg:w-[360px] lg:h-[360px]"
@@ -30,9 +30,9 @@ export default function HeroContent() {
           initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: EASE, delay: 0.6 }}
-          className="font-accent text-sm font-light tracking-[0.4em] text-white/80"
+          className="font-accent text-sm font-light tracking-[0.4em] text-white/80 uppercase"
         >
-          hair salon / yokohama motomachi
+          Salón de Estilismo & Peluquería Boutique
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
@@ -41,12 +41,10 @@ export default function HeroContent() {
           className="mt-6 flex flex-col items-center gap-6 sm:flex-row sm:gap-8"
         >
           <a
-            href="https://beauty.hotpepper.jp/slnH000784195/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border border-white px-10 py-3 text-xs font-medium tracking-[0.3em] text-white transition-colors hover:bg-white hover:text-teal-primary"
+            href="#menu"
+            className="border border-white px-10 py-3 text-xs font-medium tracking-[0.3em] text-white transition-colors hover:bg-white hover:text-teal-primary uppercase"
           >
-            RESERVE
+            RESERVAR CITA
           </a>
           <a
             href="#about"
@@ -61,9 +59,9 @@ export default function HeroContent() {
                 window.scrollTo({ top: pos - headerOffset, behavior: "smooth" });
               }
             }}
-            className="text-xs font-medium tracking-[0.3em] text-white/60 transition-colors hover:text-white/90"
+            className="text-xs font-medium tracking-[0.3em] text-white/60 transition-colors hover:text-white/90 uppercase"
           >
-            SCROLL DOWN
+            DESCUBRIR MÁS
           </a>
         </motion.div>
       </div>

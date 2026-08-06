@@ -6,28 +6,28 @@ import ScrollAnimation from "@/components/ScrollAnimation";
 
 const faqs = [
   {
-    question: "予約はどのようにすればいいですか？",
+    question: "¿Cómo puedo realizar una reserva?",
     answer:
-      "ホットペッパービューティーからご予約いただけます。当日のご予約はお電話でも承っております。",
+      "Puedes agendar directamente desde nuestra plataforma en línea o comunicándote por WhatsApp / teléfono para coordinar tu cita según disponibilidad.",
   },
   {
-    question: "施術時間の目安を教えてください。",
+    question: "¿Cuánto tiempo duran los servicios?",
     answer:
-      "カットのみ: 約60分 / カット＋カラー: 約150分 / パーマ: 約180分（スタイルにより異なります）",
+      "Solo corte: ~60 min / Corte y Coloración: ~150 min / Tratamientos de Alisado o Keratina: ~180 min (varía según el volumen y largo del cabello).",
   },
   {
-    question: "キャンセルはできますか？",
+    question: "¿Cuál es la política de cancelación o reprogramación?",
     answer:
-      "ご予約日の前日までにご連絡をお願いしております。当日のキャンセルはご遠慮ください。",
+      "Agradecemos notificar con al menos 24 a 48 horas de anticipación para reprogramar tu cita sin costo.",
   },
   {
-    question: "駐車場はありますか？",
+    question: "¿Cuentan con estacionamiento cercano?",
     answer:
-      "お近くのコインパーキングをご利用ください。元町・中華街エリアには複数の駐車場がございます。",
+      "Sí, contamos con estacionamiento privado para clientes y varias alternativas de parqueo cómodo en los alrededores del salón.",
   },
   {
-    question: "子連れでの来店は可能ですか？",
-    answer: "お子様連れも歓迎しております。お気軽にご相談ください。",
+    question: "¿Puedo asistir con acompañantes o niños?",
+    answer: "¡Por supuesto! Recibimos a familias y acompañantes en nuestro espacio lounge.",
   },
 ];
 
@@ -45,7 +45,7 @@ export default function FaqSection() {
   return (
     <section id="faq" className="bg-gray-100 px-6 py-16 lg:py-24">
       <div className="mx-auto max-w-screen-xl">
-        <SectionHeading title="FAQ" subtitle="よくある質問" />
+        <SectionHeading title="PREGUNTAS FRECUENTES" subtitle="Resuelve tus dudas antes de tu visita" />
 
         <div className="mx-auto max-w-2xl">
           {faqs.map((faq, i) => (

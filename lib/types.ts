@@ -36,7 +36,7 @@ export type Style = MicroCMSBase & {
 // Staff (スタッフ)
 export type Staff = MicroCMSBase & {
   name: string;
-  nameEn: string;
+  nameEn?: string;
   position: string;
   photo?: MicroCMSImage;
   profile?: string; // リッチテキスト

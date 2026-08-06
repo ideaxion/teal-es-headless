@@ -2,13 +2,14 @@ import { menuCategories, menuNote } from "@/lib/menu-data";
 import SectionHeading from "@/components/SectionHeading";
 import Button from "@/components/Button";
 
-const RESERVE_URL = "https://beauty.hotpepper.jp/slnH000784195/";
+// TODO cliente: reemplazar por el WhatsApp real del salón (formato internacional)
+const RESERVE_URL = "https://wa.me/58XXXXXXXXXX";
 
 export default function MenuSection() {
   return (
     <section id="menu" className="bg-white px-6 py-16 lg:py-24">
       <div className="mx-auto max-w-screen-xl">
-        <SectionHeading title="MENU" subtitle="メニュー・料金表" />
+        <SectionHeading title="MENU" subtitle="Menú y Tarifas" />
 
         <div className="mx-auto max-w-2xl space-y-12">
           {menuCategories.map((category) => (
@@ -52,9 +53,9 @@ export default function MenuSection() {
             variant="primary"
             href={RESERVE_URL}
             external
-            aria-label="ホットペッパービューティーで予約する"
+            aria-label="Reservar cita en línea"
           >
-            RESERVE
+            RESERVAR
           </Button>
         </div>
       </div>

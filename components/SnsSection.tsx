@@ -5,7 +5,8 @@ import SectionHeading from "@/components/SectionHeading";
 import Button from "@/components/Button";
 import ScrollAnimation from "@/components/ScrollAnimation";
 
-const INSTAGRAM_URL = "https://www.instagram.com/hashimoto514yokohama";
+// TODO cliente: reemplazar por el Instagram real del salón
+const INSTAGRAM_URL = "https://www.instagram.com/tealsalon.caracas";
 
 const posts = [
   { id: "DS1yxDICTBe", url: "https://www.instagram.com/p/DS1yxDICTBe/" },
@@ -86,7 +87,7 @@ export default function SnsSection() {
   return (
     <section id="sns" className="bg-white px-6 py-16 lg:py-24">
       <div className="mx-auto max-w-screen-xl">
-        <SectionHeading title="SNS" subtitle="ソーシャルメディア" />
+        <SectionHeading title="SNS" subtitle="Redes Sociales" />
 
         {/* Instagramグリッド（PC のみ表示） */}
         <ScrollAnimation className="hidden lg:block">
@@ -102,7 +103,7 @@ export default function SnsSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`group relative aspect-square w-full overflow-hidden bg-gradient-to-br ${fallbackStyles[i]} border border-teal-primary/20 transition-all hover:shadow-md`}
-                    aria-label="Instagramで投稿を見る"
+                    aria-label="Ver publicación en Instagram"
                   >
                     <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-dark-text/25 transition-colors group-hover:text-teal-primary">
                       <InstagramIcon size={32} />
@@ -142,7 +143,7 @@ export default function SnsSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="absolute inset-0 z-10 bg-black/0 transition-colors duration-300 hover:bg-black/20"
-                      aria-label="Instagramで投稿を見る"
+                      aria-label="Ver publicación en Instagram"
                     />
                   </div>
                 ))}
@@ -156,11 +157,11 @@ export default function SnsSection() {
               variant="primary"
               href={INSTAGRAM_URL}
               external
-              aria-label="Instagram をフォローする"
+              aria-label="Seguir en Instagram"
             >
               <span className="flex items-center gap-3">
                 <InstagramIcon size={16} />
-                INSTAGRAM をフォロー
+                SEGUIR EN INSTAGRAM
               </span>
             </Button>
           </div>

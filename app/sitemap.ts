@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getNewsList, getStaffList, getStyleList } from "@/lib/microcms";
+import { getNewsList, getStaffList, getStyleList } from "@/lib/api";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://teal.yokohama";
 

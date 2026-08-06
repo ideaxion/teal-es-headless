@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { getStaffList } from "@/lib/microcms";
+import { getStaffList } from "@/lib/api";
 
 export const metadata: Metadata = {
-  title: "STAFF | teal.",
+  title: "STAFF | TEAL Salon",
   description: "横浜元町の美容院 teal.（ティール）のスタッフ紹介。経験豊富なスタイリストが、お客様一人ひとりのご要望に丁寧に対応いたします。",
 };
 

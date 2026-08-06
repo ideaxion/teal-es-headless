@@ -1,11 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
-import { getStyleList } from "@/lib/microcms";
+import { getStyleList } from "@/lib/api";
 
 const PER_PAGE = 12;
 
 export const metadata = {
-  title: "STYLE | teal.",
+  title: "STYLE | TEAL Salon",
   description: "横浜元町の美容院 teal.（ティール）のスタイルギャラリー。カット・カラー・パーマなど、最新ヘアスタイル作品をご覧ください。",
 };
 

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { getStaffDetail, getStaffList } from "@/lib/microcms";
+import { getStaffDetail, getStaffList } from "@/lib/api";
 import { notFound } from "next/navigation";
 import Button from "@/components/Button";
 
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props) {
     const staff = await getStaffDetail(id);
     const description = `横浜元町の美容院 teal. スタッフ: ${staff.name}（${staff.position}）`;
     return {
-      title: `${staff.name} | STAFF | teal.`,
+      title: `${staff.name} | STAFF | TEAL Salon`,
       description,
       openGraph: {
         title: `${staff.name} | teal.`,
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props) {
       },
     };
   } catch {
-    return { title: "STAFF | teal." };
+    return { title: "STAFF | TEAL Salon" };
   }
 }
 
@@ -67,7 +67,7 @@ export default async function StaffDetailPage({ params }: Props) {
     jobTitle: staff.position,
     worksFor: {
       "@type": "HairSalon",
-      name: "teal.",
+      name: "TEAL Salon",
       url: siteUrl,
     },
     ...(staff.photo ? { image: staff.photo.url } : {}),
@@ -179,7 +179,7 @@ export default async function StaffDetailPage({ params }: Props) {
             <div className="mt-12">
               <Button
                 variant="primary"
-                href="https://beauty.hotpepper.jp/slnH000784195/"
+                href="https://wa.me/58XXXXXXXXXX"
                 external
                 aria-label="ホットペッパービューティーで予約する"
               >

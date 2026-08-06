@@ -7,15 +7,15 @@ import { usePathname } from "next/navigation";
 import Button from "@/components/Button";
 
 const navLinks = [
-  { label: "ABOUT", href: "/#about" },
-  { label: "STYLE", href: "/#style" },
-  { label: "MENU", href: "/#menu" },
-  { label: "STAFF", href: "/#staff" },
-  { label: "JOURNAL", href: "/#news" },
-  { label: "ACCESS", href: "/#access" },
+  { label: "NOSOTROS", href: "/#about" },
+  { label: "ESTILOS", href: "/#style" },
+  { label: "SERVICIOS", href: "/#menu" },
+  { label: "EQUIPO", href: "/#staff" },
+  { label: "BLOG", href: "/#news" },
+  { label: "UBICACIÓN", href: "/#access" },
 ];
 
-const RESERVE_URL = "https://beauty.hotpepper.jp/slnH000784195/";
+const RESERVE_URL = "#reserve";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -72,7 +72,7 @@ export default function Header() {
         }`}
       >
         <div className="mx-auto flex h-[var(--header-height)] max-w-screen-xl items-center justify-between px-6 py-4">
-          {/* ロゴ */}
+          {/* Logo */}
           <Link
             href="/"
             onClick={(e) => {
@@ -83,11 +83,11 @@ export default function Header() {
             }}
             className="flex items-center"
           >
-            <Image src="/images/teal_t.svg" alt="teal." width={100} height={40} className="h-10 w-auto" priority />
+            <Image src="/images/teal_t.svg" alt="TEAL Salon" width={100} height={40} className="h-10 w-auto" priority />
           </Link>
 
-          {/* PCナビゲーション */}
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="メインナビゲーション">
+          {/* Navegación Desktop */}
+          <nav className="hidden items-center gap-6 lg:flex" aria-label="Navegación principal">
             {navLinks.map((link) => (
               <Link
                 key={link.label}
@@ -100,24 +100,23 @@ export default function Header() {
             ))}
           </nav>
 
-          {/* 予約ボタン（PC） + ハンバーガー（SP） */}
+          {/* Botón de Reserva + Hamburguesa Móvil */}
           <div className="flex items-center gap-4">
             <div className="hidden lg:block">
               <Button
                 variant="primary"
                 href={RESERVE_URL}
-                external
-                aria-label="ホットペッパービューティーで予約する"
+                aria-label="Reservar Cita On-line"
               >
-                RESERVE
+                RESERVAR CITA
               </Button>
             </div>
 
-            {/* ハンバーガーボタン（SP/tablet） */}
+            {/* Botón Hamburguesa */}
             <button
               onClick={() => setIsMenuOpen((prev) => !prev)}
               className="flex flex-col items-center justify-center gap-1.5 p-2 lg:hidden"
-              aria-label="メニューを開く"
+              aria-label="Abrir Menú"
               aria-expanded={isMenuOpen}
             >
               <span
@@ -140,7 +139,7 @@ export default function Header() {
         </div>
       </header>
 
-      {/* モバイルフルスクリーンオーバーレイ */}
+      {/* Menú Móvil Fullscreen */}
       {isMenuOpen && (
         <div className="fixed inset-0 z-40 flex flex-col bg-white lg:hidden">
           <div className="flex items-center justify-between px-6 py-4">
@@ -155,19 +154,19 @@ export default function Header() {
               }}
               className="flex items-center"
             >
-              <Image src="/images/teal_t.svg" alt="teal." width={100} height={40} className="h-10 w-auto" />
+              <Image src="/images/teal_t.svg" alt="TEAL Salon" width={100} height={40} className="h-10 w-auto" />
             </Link>
             <button
               onClick={closeMenu}
               className="flex flex-col items-center justify-center gap-1.5 p-2"
-              aria-label="メニューを閉じる"
+              aria-label="Cerrar Menú"
             >
               <span className="block h-px w-6 translate-y-px rotate-45 bg-dark-text" />
               <span className="block h-px w-6 -translate-y-px -rotate-45 bg-dark-text" />
             </button>
           </div>
 
-          <nav className="flex flex-1 flex-col items-center justify-center gap-6" aria-label="モバイルナビゲーション">
+          <nav className="flex flex-1 flex-col items-center justify-center gap-6" aria-label="Navegación Móvil">
             {navLinks.map((link) => (
               <Link
                 key={link.label}

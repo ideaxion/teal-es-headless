@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getNewsDetail, getNewsList } from "@/lib/microcms";
+import { getNewsDetail, getNewsList } from "@/lib/api";
 import { extractExcerpt, normalizeCategory } from "@/lib/utils";
 import type { News } from "@/lib/types";
 
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props) {
     const item = await getNewsDetail(id);
     const description = item.excerpt || extractExcerpt(item.content);
     return {
-      title: `${item.title} | NEWS | teal.`,
+      title: `${item.title} | NEWS | TEAL Salon`,
       description,
       openGraph: {
         title: `${item.title} | teal.`,
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props) {
       },
     };
   } catch {
-    return { title: "NEWS | teal." };
+    return { title: "NEWS | TEAL Salon" };
   }
 }
 

@@ -35,7 +35,7 @@ const urbanist = Urbanist({
   variable: "--font-urbanist",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://teal.yokohama";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:8095";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -46,36 +46,36 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "teal. | 横浜元町の美容院",
-    template: "%s | teal.",
+    default: "TEAL Salon | Estudio de Estilismo y Peluquería Boutique",
+    template: "%s | TEAL Salon",
   },
   description:
-    "横浜元町の美容院 teal.（ティール）。カット、カラー、パーマ、トリートメントなど、お客様一人ひとりに寄り添った施術をご提供します。",
-  keywords: ["美容院", "美容室", "横浜", "元町", "カット", "カラー", "パーマ", "teal"],
-  authors: [{ name: "teal." }],
-  creator: "teal.",
+    "TEAL Salon - Estudio boutique de estilismo y peluquería. Cortes de autor, balayage, coloración, tratamientos de keratina y cuidado capilar personalizado.",
+  keywords: ["Peluquería", "Salón de belleza", "Estilismo", "Corte de cabello", "Balayage", "Keratina", "TEAL Salon"],
+  authors: [{ name: "TEAL Salon" }],
+  creator: "TEAL Salon",
   openGraph: {
     type: "website",
-    locale: "ja_JP",
+    locale: "es_ES",
     url: siteUrl,
-    siteName: "teal.",
-    title: "teal. | 横浜元町の美容院",
+    siteName: "TEAL Salon",
+    title: "TEAL Salon | Estudio de Estilismo y Peluquería Boutique",
     description:
-      "横浜元町の美容院 teal.（ティール）。カット、カラー、パーマ、トリートメントなど、お客様一人ひとりに寄り添った施術をご提供します。",
+      "TEAL Salon - Estudio boutique de estilismo y peluquería. Cortes de autor, balayage, coloración, tratamientos de keratina y cuidado capilar personalizado.",
     images: [
       {
         url: "/ogp.jpg",
         width: 1200,
         height: 630,
-        alt: "teal. | 横浜元町の美容院",
+        alt: "TEAL Salon | Estudio de Estilismo Boutique",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "teal. | 横浜元町の美容院",
+    title: "TEAL Salon | Estudio de Estilismo Boutique",
     description:
-      "横浜元町の美容院 teal.（ティール）。カット、カラー、パーマ、トリートメントなど、お客様一人ひとりに寄り添った施術をご提供します。",
+      "TEAL Salon - Estudio boutique de estilismo y peluquería. Cortes de autor, balayage, coloración y cuidado capilar.",
     images: ["/ogp.jpg"],
   },
   robots: {
@@ -100,7 +100,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ja">
+    <html lang="es">
       <head>
         <link rel="preconnect" href="https://images.microcms-assets.io" />
         <link rel="dns-prefetch" href="https://images.microcms-assets.io" />
@@ -109,7 +109,7 @@ export default function RootLayout({
         className={`${notoSansJP.variable} ${notoSerifJP.variable} ${cormorantGaramond.variable} ${urbanist.variable} bg-background font-sans text-dark-text antialiased`}
       >
         <a href="#main-content" className="skip-link">
-          メインコンテンツへスキップ
+          Ir al contenido principal
         </a>
         <Header />
         {children}

@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { getNewsList } from "@/lib/microcms";
+import { getNewsList } from "@/lib/api";
 import { extractExcerpt } from "@/lib/utils";
 
 const PER_PAGE = 10;
 
 export const metadata = {
-  title: "NEWS | teal.",
+  title: "NEWS | TEAL Salon",
   description: "横浜元町の美容院 teal.（ティール）からのお知らせ一覧。サロンの最新情報・キャンペーン・イベント情報をお届けします。",
 };
 

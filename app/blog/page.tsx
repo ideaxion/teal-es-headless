@@ -1,12 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
-import { getNewsList } from "@/lib/microcms";
+import { getNewsList } from "@/lib/api";
 import { extractExcerpt } from "@/lib/utils";
 
 const PER_PAGE = 9;
 
 export const metadata = {
-  title: "BLOG | teal.",
+  title: "BLOG | TEAL Salon",
   description: "横浜元町の美容院 teal.（ティール）スタイリストによるブログ。ヘアケア・カラー・トレンドスタイルなど、お役立ち情報を発信しています。",
 };
 

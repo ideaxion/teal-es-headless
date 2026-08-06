@@ -6,7 +6,7 @@ export default function NotFound() {
     <main className="flex min-h-[60vh] flex-col items-center justify-center px-6 py-24">
       <Image
         src="/images/teal_t.svg"
-        alt="teal."
+        alt="TEAL Salon"
         width={120}
         height={48}
         className="mb-8 h-12 w-auto"

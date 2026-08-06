@@ -14,13 +14,13 @@ import SectionHeading from "@/components/SectionHeading";
 import Button from "@/components/Button";
 import AboutSection from "@/components/AboutSection";
 import FaqSection from "@/components/FaqSection";
-import { getNewsList, getStyleList } from "@/lib/microcms";
+import { getNewsList, getStyleList } from "@/lib/api";
 import { extractExcerpt } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "teal. | 横浜元町の美容院",
+  title: "TEAL Salon | Salón de Belleza y Estilismo Boutique en Caracas",
   description:
-    "横浜元町の美容院 teal.（ティール）。カット、カラー、パーマ、トリートメントなど、お客様一人ひとりに寄り添った施術をご提供します。",
+    "teal. Salón de Belleza. Cortes, coloración, permanentes, tratamientos capilares y más. Brindamos servicios personalizados para cada cliente.",
   alternates: {
     canonical: process.env.NEXT_PUBLIC_SITE_URL || "https://teal.yokohama",
   },
@@ -31,42 +31,66 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://teal.yokohama";
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": "HairSalon",
-  name: "teal.",
+  name: "TEAL Salon",
   description:
-    "横浜元町の美容院 teal.（ティール）。カット、カラー、パーマ、トリートメントなど、お客様一人ひとりに寄り添った施術をご提供します。",
+    "TEAL Salon. Estudio boutique de estilismo y peluquería en Caracas. Cortes, coloración, alisados, tratamientos capilares y más. Servicios personalizados para cada cliente.",
   url: siteUrl,
   image: `${siteUrl}/ogp.jpg`,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "元町3-131-1 グローバル横浜元町4F",
-    addressLocality: "横浜市中区",
-    addressRegion: "神奈川県",
-    postalCode: "231-0861",
-    addressCountry: "JP",
+    streetAddress: "Av. Principal de Las Mercedes, Edificio Galería, Piso 4",
+    addressLocality: "Caracas",
+    addressRegion: "Distrito Capital",
+    addressCountry: "VE",
   },
   geo: {
     "@type": "GeoCoordinates",
-    latitude: 35.4424,
-    longitude: 139.6508,
+    latitude: 10.491,
+    longitude: -66.85,
   },
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "10:00",
-      closes: "20:00",
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Saturday", "Sunday"],
-      opens: "10:00",
+      dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "09:00",
       closes: "19:00",
     },
   ],
-  priceRange: "¥¥",
+  priceRange: "$$",
   sameAs: [
-    "https://www.instagram.com/hashimoto514yokohama",
-    "https://beauty.hotpepper.jp/slnH000784195/",
+    // TODO cliente: reemplazar por el Instagram real del salón
+    "https://www.instagram.com/tealsalon.caracas",
+  ],
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "¿Cómo puedo realizar una reserva?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Puedes agendar directamente desde nuestra plataforma en línea o comunicándote por WhatsApp / teléfono para coordinar tu cita según disponibilidad.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "¿Cuánto tiempo duran los servicios?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Solo corte: ~60 min. Corte y coloración: ~150 min. Tratamientos de alisado o keratina: ~180 min. Varía según el volumen y largo del cabello.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "¿Cuál es la política de cancelación o reprogramación?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Agradecemos notificar con al menos 24 a 48 horas de anticipación para reprogramar tu cita sin costo.",
+      },
+    },
   ],
 };
 
@@ -80,6 +104,10 @@ export default async function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <main id="main-content">
 
@@ -96,7 +124,7 @@ export default async function Home() {
         {/* STYLE セクション */}
         <section id="style" className="bg-teal-primary/5 py-32 lg:py-48">
           <div className="mx-auto max-w-screen-2xl px-4 lg:px-8">
-            <SectionHeading title="STYLE" subtitle="スタイルギャラリー" size="lg" />
+            <SectionHeading title="ESTILOS" subtitle="Galería de Estilos" size="lg" />
             {styles.length > 0 ? (
               <>
                 <StyleGridAnimated styles={styles} />
@@ -108,7 +136,7 @@ export default async function Home() {
               </>
             ) : (
               <p className="py-12 text-center text-sm text-dark-text/40">
-                スタイル写真は準備中です
+                Las fotos de estilos están en preparación
               </p>
             )}
           </div>
@@ -130,7 +158,7 @@ export default async function Home() {
         {/* NEWS セクション */}
         <section id="news" className="bg-white py-16 lg:py-24">
           <div className="mx-auto max-w-screen-xl px-6">
-            <SectionHeading title="NEWS" subtitle="お知らせ" />
+            <SectionHeading title="NOTICIAS" subtitle="Últimas novedades" />
             {newsList.length > 0 ? (
               <>
                 <NewsListAnimated items={newsList} />
@@ -142,7 +170,7 @@ export default async function Home() {
               </>
             ) : (
               <p className="py-12 text-center text-sm text-dark-text/40">
-                お知らせはまだありません
+                Aún no hay noticias
               </p>
             )}
           </div>
@@ -151,7 +179,7 @@ export default async function Home() {
         {/* BLOG セクション */}
         <section id="blog" className="bg-teal-primary/5 py-16 lg:py-24">
           <div className="mx-auto max-w-screen-xl px-6">
-            <SectionHeading title="BLOG" subtitle="ブログ" />
+            <SectionHeading title="BLOG" subtitle="Blog y Artículos" />
 
             {blogList.length > 0 ? (
               <>
@@ -219,7 +247,7 @@ export default async function Home() {
               </>
             ) : (
               <p className="py-12 text-center text-sm text-dark-text/40">
-                ブログ記事は準備中です
+                Los artículos del blog están en preparación
               </p>
             )}
           </div>

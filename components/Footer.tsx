@@ -5,16 +5,16 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 const navLinks = [
-  { label: "ABOUT", href: "/#about" },
-  { label: "STYLE", href: "/#style" },
-  { label: "MENU", href: "/#menu" },
-  { label: "STAFF", href: "/#staff" },
-  { label: "JOURNAL", href: "/#news" },
-  { label: "ACCESS", href: "/#access" },
+  { label: "NOSOTROS", href: "/#about" },
+  { label: "ESTILOS", href: "/#style" },
+  { label: "SERVICIOS", href: "/#menu" },
+  { label: "EQUIPO", href: "/#staff" },
+  { label: "BLOG", href: "/#news" },
+  { label: "UBICACIÓN", href: "/#access" },
 ];
 
-const RESERVE_URL = "https://beauty.hotpepper.jp/slnH000784195/";
-const INSTAGRAM_URL = "https://www.instagram.com/hashimoto514yokohama";
+const RESERVE_URL = "#menu";
+const INSTAGRAM_URL = "https://www.instagram.com/";
 
 export default function Footer() {
   const pathname = usePathname();
@@ -40,7 +40,7 @@ export default function Footer() {
   return (
     <footer className="bg-dark-text px-6 py-16 text-white">
       <div className="mx-auto max-w-screen-xl">
-        {/* ロゴ + 予約ボタン */}
+        {/* Logo + Botón Reserva */}
         <div className="flex flex-col items-center gap-8 border-b border-white/20 pb-12 lg:flex-row lg:justify-between">
           <Link
             href="/"
@@ -52,19 +52,18 @@ export default function Footer() {
             }}
             className="flex items-center"
           >
-            <Image src="/images/teal_w.svg" alt="teal." width={100} height={40} className="h-10 w-auto" />
+            <Image src="/images/teal_w.svg" alt="TEAL Salon" width={100} height={40} className="h-10 w-auto" />
           </Link>
 
           <div className="flex items-center gap-6">
-            {/* SNSリンク */}
+            {/* Instagram Link */}
             <a
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagramを開く"
+              aria-label="Instagram"
               className="text-white/70 transition-colors hover:text-white"
             >
-              {/* Instagram SVG */}
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -85,18 +84,15 @@ export default function Footer() {
 
             <a
               href={RESERVE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="ホットペッパービューティーで予約する"
-              className="border border-white px-6 py-2 text-xs font-medium tracking-widest text-white transition-colors hover:bg-white hover:text-dark-text"
+              className="border border-white px-6 py-2 text-xs font-medium tracking-widest text-white transition-colors hover:bg-white hover:text-dark-text uppercase"
             >
-              RESERVE
+              RESERVAR CITA
             </a>
           </div>
         </div>
 
-        {/* ナビリンク */}
-        <nav className="grid grid-cols-3 gap-4 py-10 lg:flex lg:justify-start lg:gap-6" aria-label="フッターナビゲーション">
+        {/* Navegación Footer */}
+        <nav className="grid grid-cols-3 gap-4 py-10 lg:flex lg:justify-start lg:gap-6" aria-label="Navegación del Pie de Página">
           {navLinks.map((link) => (
             <Link
               key={link.label}
@@ -109,9 +105,9 @@ export default function Footer() {
           ))}
         </nav>
 
-        {/* コピーライト */}
+        {/* Copyright */}
         <p className="text-center text-xs text-white/50 lg:text-left">
-          © 2026 teal. All Rights Reserved.
+          © 2026 TEAL Salon. Todos los derechos reservados.
         </p>
       </div>
     </footer>
