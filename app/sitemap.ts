@@ -4,7 +4,7 @@ import { getNewsList, getStaffList, getStyleList } from "@/lib/api";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://teal.yokohama";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // 固定ページ
+  // Páginas estáticas
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: siteUrl,
@@ -38,7 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // NEWS 記事ページ
+  // Páginas de noticias
   const { contents: newsList } = await getNewsList(100, 0, "category[contains]news");
   const newsRoutes: MetadataRoute.Sitemap = newsList.map((item) => ({
     url: `${siteUrl}/news/${item.id}`,
@@ -47,7 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  // BLOG 記事ページ
+  // Páginas de blog
   const { contents: blogList } = await getNewsList(100, 0, "category[contains]blog");
   const blogRoutes: MetadataRoute.Sitemap = blogList.map((item) => ({
     url: `${siteUrl}/blog/${item.id}`,

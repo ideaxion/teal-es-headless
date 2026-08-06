@@ -7,10 +7,10 @@ const PER_PAGE = 9;
 
 export const metadata = {
   title: "BLOG | TEAL Salon",
-  description: "横浜元町の美容院 teal.（ティール）スタイリストによるブログ。ヘアケア・カラー・トレンドスタイルなど、お役立ち情報を発信しています。",
+  description: "Blog de TEAL Salon, estudio boutique de estilismo en Caracas. Consejos de cuidado capilar, coloración, alisados y tendencias de estilo.",
 };
 
-const ALL_TAGS = ["ヘアカラー", "トレンド", "ヘアケア", "パーマ・縮毛矯正"];
+const ALL_TAGS = ["Coloración", "Tendencias", "Cuidado capilar", "Alisados y permanentes"];
 
 type Props = {
   searchParams: Promise<{ page?: string; tag?: string }>;
@@ -89,7 +89,7 @@ export default async function BlogPage({ searchParams }: Props) {
 
           {blogList.length === 0 ? (
             <p className="py-12 text-center text-sm text-dark-text/40">
-              ブログ記事は準備中です
+              Los artículos del blog están en preparación
             </p>
           ) : (
             <>
@@ -154,18 +154,18 @@ export default async function BlogPage({ searchParams }: Props) {
               {totalPages > 1 && (
                 <nav
                   className="mt-16 flex items-center justify-center gap-4"
-                  aria-label="ページネーション"
+                  aria-label="Paginación"
                 >
                   {currentPage > 1 ? (
                     <Link
                       href={`/blog?page=${currentPage - 1}${tag ? `&tag=${tag}` : ''}`}
                       className="border border-dark-text/20 px-6 py-2 text-xs tracking-widest text-dark-text/50 transition-colors hover:border-teal-primary hover:text-teal-primary"
                     >
-                      ← 前へ
+                      ← Anterior
                     </Link>
                   ) : (
                     <span className="border border-dark-text/10 px-6 py-2 text-xs tracking-widest text-dark-text/20">
-                      ← 前へ
+                      ← Anterior
                     </span>
                   )}
                   <span className="text-xs tracking-widest text-dark-text/50">
@@ -176,11 +176,11 @@ export default async function BlogPage({ searchParams }: Props) {
                       href={`/blog?page=${currentPage + 1}${tag ? `&tag=${tag}` : ''}`}
                       className="border border-dark-text/20 px-6 py-2 text-xs tracking-widest text-dark-text/50 transition-colors hover:border-teal-primary hover:text-teal-primary"
                     >
-                      次へ →
+                      Siguiente →
                     </Link>
                   ) : (
                     <span className="border border-dark-text/10 px-6 py-2 text-xs tracking-widest text-dark-text/20">
-                      次へ →
+                      Siguiente →
                     </span>
                   )}
                 </nav>
@@ -193,7 +193,7 @@ export default async function BlogPage({ searchParams }: Props) {
               href="/"
               className="text-xs tracking-widest text-dark-text/40 transition-colors hover:text-teal-primary"
             >
-              ← トップページへ戻る
+              ← Volver al inicio
             </Link>
           </div>
         </div>

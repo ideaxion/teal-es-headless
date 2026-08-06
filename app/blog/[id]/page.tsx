@@ -171,7 +171,7 @@ export default async function BlogDetailPage({ params }: Props) {
                   href="/blog"
                   className="text-xs tracking-widest text-dark-text/40 transition-colors hover:text-teal-primary"
                 >
-                  ← BLOG一覧に戻る
+                  ← Volver al listado del blog
                 </Link>
               </div>
 
